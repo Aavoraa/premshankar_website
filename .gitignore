@@ -1,0 +1,10 @@
+# Separate project that lives in this folder; not part of the website
+ESSA/
+
+# Local editor / Claude Code settings
+.claude/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
