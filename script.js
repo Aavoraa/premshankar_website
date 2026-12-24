@@ -4,9 +4,14 @@ const menuBtn = document.querySelector('.menu-btn');
 menuBtn.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 });
 document.querySelectorAll('.mobile-menu a').forEach(a =>
-  a.addEventListener('click', () => nav.classList.remove('open'))
+  a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', false);
+    menuBtn.setAttribute('aria-label', 'Open menu');
+  })
 );
 
 // Contact form ("Let's get Connected"): name, email and phone are required. Problems are listed in the
