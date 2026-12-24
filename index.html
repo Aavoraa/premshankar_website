@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,600&family=Antonio:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <!-- bump ?v= whenever style.css or script.js changes, so browsers drop their cached copy -->
-  <link rel="stylesheet" href="style.css?v=37" />
+  <link rel="stylesheet" href="style.css?v=42" />
 </head>
 <body>
 
@@ -60,32 +60,27 @@
       </div>
     </section>
 
-    <!-- ================= ROLES (stacked cards) ================= -->
-    <section class="journey">
-      <h2 class="section-title reveal">MANY ROLES.<br />ONE MISSION.</h2>
-      <div class="stack container">
-        <!-- IMAGE SLOTS: role-1 … role-7. --pos sets the crop (x y) so faces stay in frame -->
-        <article class="stack-card" style="--img:url('images/site/banner-2.webp'); --pos:center 30%">
-          <div class="stack-inner"><span class="arrow">→</span><h3>CHAIRMAN</h3><p>Holy Sai Group of Institutions</p></div>
-        </article>
-        <article class="stack-card" style="--img:url('images/site/9-1_1779071109_YY9VRq.webp'); --pos:center 4%">
-          <div class="stack-inner"><span class="arrow">→</span><h3>MANAGING TRUSTEE</h3><p>Shiridi Sai Educational &amp; Charitable Trust</p></div>
-        </article>
-        <article class="stack-card" style="--img:url('images/site/7_1779071264_69GNfZ.webp'); --pos:center 15%">
-          <div class="stack-inner"><span class="arrow">→</span><h3>MANAGING DIRECTOR</h3><p>Primrose Properties</p></div>
-        </article>
-        <article class="stack-card" style="--img:url('images/site/at-the-cambridge-schools-south-asia-conclave-2024_1779071717.webp'); --pos:center 27%">
-          <div class="stack-inner"><span class="arrow">→</span><h3>PRESIDENT</h3><p>Tamil Nadu Association for Cambridge Schools (TACS)</p></div>
-        </article>
-        <article class="stack-card" style="--img:url('images/site/1774876362997_1779072314_DVg5aC.webp'); --pos:center 40%">
-          <div class="stack-inner"><span class="arrow">→</span><h3>SECRETARY</h3><p>United District Self Financing Schools Association (UDSFSA)</p></div>
-        </article>
-        <article class="stack-card" style="--img:url('images/site/connecting-with-nature-at-holy-sai-olc-farm_1779071512_nXv7d.webp')">
-          <div class="stack-inner"><span class="arrow">→</span><h3>PROJECT DIRECTOR</h3><p>MAA Foundation (MAstering Agriculture)</p></div>
-        </article>
-        <article class="stack-card" style="--img:url('images/site/during-the-victoria-state-australia-tour-2023-24_1779071701_.webp'); --pos:center 36%">
-          <div class="stack-inner"><span class="arrow">→</span><h3>FOUNDER</h3><p>Yarra Education Group Private Limited &middot; Advisory panel member to leading educational institutions</p></div>
-        </article>
+    <!-- ================= ROLES (gallery hall you walk through) ================= -->
+    <!-- data-items: one [number, category, title, organisation, place] per frame, in the same order as the frames below -->
+    <section class="journey hg" id="leadership" style="--n:7" data-items="[[&quot;07&quot;, &quot;Education&quot;, &quot;Chairman&quot;, &quot;Holy Sai Group of Institutions&quot;, &quot;Chennai, Tamil Nadu&quot;], [&quot;06&quot;, &quot;Education&quot;, &quot;Managing Trustee&quot;, &quot;Shiridi Sai Educational &amp; Charitable Trust&quot;, &quot;&quot;], [&quot;05&quot;, &quot;Enterprise&quot;, &quot;Managing Director&quot;, &quot;Primrose Properties&quot;, &quot;&quot;], [&quot;04&quot;, &quot;Association&quot;, &quot;President&quot;, &quot;Tamil Nadu Association for Cambridge Schools (TACS)&quot;, &quot;&quot;], [&quot;03&quot;, &quot;Association&quot;, &quot;Secretary&quot;, &quot;United District Self Financing Schools Association (UDSFSA)&quot;, &quot;&quot;], [&quot;02&quot;, &quot;Foundation&quot;, &quot;Project Director&quot;, &quot;MAA Foundation (MAstering Agriculture)&quot;, &quot;&quot;], [&quot;01&quot;, &quot;Education&quot;, &quot;Founder&quot;, &quot;Yarra Education Group Private Limited · Advisory panel member to leading educational institutions&quot;, &quot;&quot;]]">
+      <div class="hg-pin">
+        <div class="hg-room" aria-hidden="true"><div class="hg-floor"></div></div>
+        <div class="hg-view"><div class="hg-ring">
+          <div class="hg-wall" style="--k:-1" aria-hidden="true">Many roles.</div>
+          <!-- IMAGE SLOTS: one frame per role. object-position sets the crop (x y) so faces stay in frame -->
+          <button type="button" class="hg-f" style="--k:0" data-k="0" tabindex="-1" aria-label="Chairman, Holy Sai Group of Institutions"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/site/banner-2.webp" style="object-position:center 30%" alt="Dr. S Prem Shankar, Chairman of the Holy Sai Group of Institutions" decoding="async" draggable="false" /></span><span class="hg-plq"><b>07</b><em>Chairman</em><i>Holy Sai Group of Institutions</i></span></button>
+          <button type="button" class="hg-f" style="--k:1" data-k="1" tabindex="-1" aria-label="Managing Trustee, Shiridi Sai Educational &amp; Charitable Trust"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/site/9-1_1779071109_YY9VRq.webp" style="object-position:center 4%" alt="Dr. S Prem Shankar as Managing Trustee" decoding="async" draggable="false" /></span><span class="hg-plq"><b>06</b><em>Managing Trustee</em><i>Shiridi Sai Educational &amp; Charitable Trust</i></span></button>
+          <button type="button" class="hg-f" style="--k:2" data-k="2" tabindex="-1" aria-label="Managing Director, Primrose Properties"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/site/7_1779071264_69GNfZ.webp" style="object-position:center 15%" alt="Dr. S Prem Shankar as Managing Director" decoding="async" draggable="false" /></span><span class="hg-plq"><b>05</b><em>Managing Director</em><i>Primrose Properties</i></span></button>
+          <button type="button" class="hg-f" style="--k:3" data-k="3" tabindex="-1" aria-label="President, Tamil Nadu Association for Cambridge Schools (TACS)"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/site/at-the-cambridge-schools-south-asia-conclave-2024_1779071717.webp" style="object-position:center 27%" alt="At the Cambridge Schools South Asia Conclave 2024" decoding="async" draggable="false" /></span><span class="hg-plq"><b>04</b><em>President</em><i>Tamil Nadu Association for Cambridge Schools (TACS)</i></span></button>
+          <button type="button" class="hg-f" style="--k:4" data-k="4" tabindex="-1" aria-label="Secretary, United District Self Financing Schools Association (UDSFSA)"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/site/1774876362997_1779072314_DVg5aC.webp" style="object-position:center 40%" alt="Dr. S Prem Shankar as Secretary of UDSFSA" decoding="async" draggable="false" /></span><span class="hg-plq"><b>03</b><em>Secretary</em><i>United District Self Financing Schools Association (UDSFSA)</i></span></button>
+          <button type="button" class="hg-f" style="--k:5" data-k="5" tabindex="-1" aria-label="Project Director, MAA Foundation (MAstering Agriculture)"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/site/connecting-with-nature-at-holy-sai-olc-farm_1779071512_nXv7d.webp" style="object-position:center" alt="Connecting with nature at the Holy Sai OLC farm" decoding="async" draggable="false" /></span><span class="hg-plq"><b>02</b><em>Project Director</em><i>MAA Foundation (MAstering Agriculture)</i></span></button>
+          <button type="button" class="hg-f" style="--k:6" data-k="6" tabindex="-1" aria-label="Founder, Yarra Education Group Private Limited · Advisory panel member to leading educational institutions"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/site/during-the-victoria-state-australia-tour-2023-24_1779071701_.webp" style="object-position:center 36%" alt="During the Victoria State, Australia tour 2023-24" decoding="async" draggable="false" /></span><span class="hg-plq"><b>01</b><em>Founder</em><i>Yarra Education Group Private Limited · Advisory panel member to leading educational institutions</i></span></button>
+          <div class="hg-wall" style="--k:7" aria-hidden="true">One mission.</div>
+        </div></div>
+        <div class="hg-fade t" aria-hidden="true"></div><div class="hg-fade b" aria-hidden="true"></div>
+        <div class="hg-top"><span class="hg-eyebrow">Leadership</span><h2>MANY ROLES. <em>ONE MISSION.</em></h2></div>
+        <div class="hg-now" aria-live="polite"><span class="hg-k">You are walking past <b>07</b> / 07</span><h3>Chairman</h3><p>Holy Sai Group of Institutions</p><span class="hg-tags"></span></div>
+        <div class="hg-side"><p class="hg-hint">Scroll or drag to walk round.<br />Click a picture to look closer.</p><div class="hg-arrows"><button type="button" data-d="-1" aria-label="Previous role">&larr;</button><button type="button" data-d="1" aria-label="Next role">&rarr;</button></div></div>
       </div>
     </section>
 
@@ -135,7 +130,7 @@
       <div class="qb-photo" style="background-image:url('images/quote-banner.webp')" role="img" aria-label="Dr. S Prem Shankar, smiling, seated in an armchair"></div>
       <blockquote>
         <span class="qb-mark" aria-hidden="true">&ldquo;</span>
-        <p><em>Nothing in life</em> is a problem &ndash;<br /><em>everything is a possibility.</em></p>
+        <p><em>Life is full</em> of opportunity &ndash;<br /><em>everything is a possibility.</em></p>
         <cite>Dr. S Prem Shankar</cite>
       </blockquote>
     </section>
@@ -145,16 +140,16 @@
       <!-- IMAGE SLOT: journal-background (Investiture Ceremony '26, Holy Sai International School) -->
       <div class="journal-bg" style="background-image:url('images/site/dsc00491jpg_1784651247_NfuH6c.webp')"></div>
       <div class="container">
-        <!-- Holy Sai Journal: a 12-page newspaper that opens like a book (page-flip library).
+        <!-- "Believe · Build · Become" (his personal journal): a 12-page newspaper that opens like a book (page-flip library).
              Generated from images/site/manifest.json by build_paper.py; edit the script, not this block. -->
         <div class="paper-wrap reveal">
           <div class="np-stage is-closed" id="paper" tabindex="0" aria-labelledby="paper-title" aria-roledescription="newspaper">
             <div class="np-book" id="np-book">
 <div class="page np-pg np-cover" data-section=""><div class="np-sheet">
 <header class="masthead">
-<div class="mast-meta"><span>Chennai Edition</span><span class="paper-date"></span><span>Believe · Build · Become</span></div>
-<h2 id="paper-title">The Holy Sai Journal</h2>
-<p class="mast-tag">News, ideas and moments from the Holy Sai Group of Institutions</p>
+<div class="mast-meta"><span>Chennai Edition</span><span class="paper-date"></span><span>Dr. S Prem Shankar</span></div>
+<h2 id="paper-title">Believe &middot; Build &middot; Become</h2>
+<p class="mast-tag">News, ideas and moments from the life and work of Dr. S Prem Shankar</p>
 </header>
 <article class="np-story np-cover-story">
 <figure class="np-main"><img src="images/blog1.jpg" alt="Ignite'25 Educators Edition" style="object-position:center 70%" data-zoom /></figure>
@@ -164,7 +159,7 @@
 </article>
 <p class="np-open-hint">Open the Journal <span aria-hidden="true">&#8594;</span></p>
 <span class="np-folio">1</span></div></div>
-<div class="page np-pg" data-section="Front page"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Front page</b><span>Page 2</span></header>
+<div class="page np-pg" data-section="Front page"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Front page</b><span>Page 2</span></header>
 <article class="np-story np-half">
 <figure class="np-main"><img src="images/blog2.png" alt="Outdoor Learning Center, Pollachi" style="object-position:center 30%" data-zoom /></figure>
 <span class="kicker">Sustainability</span>
@@ -176,7 +171,7 @@
 <h4>Compassion in action — standing with the community in times of crisis</h4>
 </article>
 <span class="np-folio">2</span></div></div>
-<div class="page np-pg" data-section="Front page"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Front page</b><span>Page 3</span></header>
+<div class="page np-pg" data-section="Front page"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Front page</b><span>Page 3</span></header>
 <div class="desk">
 <img src="images/site/avatar-from-QM1AkX.webp" alt="" />
 <p><span class="kicker">From the Chairman’s desk</span><strong>Dr. S Prem Shankar</strong><small>Chairman, Holy Sai Group of Institutions</small></p>
@@ -199,7 +194,7 @@
 </ul>
 </aside>
 <span class="np-folio">3</span></div></div>
-<div class="page np-pg" data-section="Awards &amp; Recognition"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Awards &amp; Recognition</b><span>Page 4</span></header>
+<div class="page np-pg" data-section="Awards &amp; Recognition"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Awards &amp; Recognition</b><span>Page 4</span></header>
 <article class="np-story np-gallery">
 <figure class="np-main"><img src="images/site/1776320990502_1779072513_SOhR2X.webp" alt="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd" loading="lazy" width="1099" height="697" data-zoom /></figure>
 <span class="kicker">Sports</span>
@@ -208,7 +203,7 @@
 <div class="np-thumbs" style="--cols:3"><img src="images/site/1776320990534_1779100776_zgBMqa.webp" alt="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd" loading="lazy" width="1069" height="713" data-zoom /><img src="images/site/1776320990622_1779100776_GKELUk.webp" alt="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd" loading="lazy" width="1152" height="768" data-zoom /><img src="images/site/1776320990568_1779100776_AhhGM8.webp" alt="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd" loading="lazy" width="1152" height="768" data-zoom /><img src="images/site/1776320990707_1779100776_s1eobF.webp" alt="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd" loading="lazy" width="1152" height="768" data-zoom /><img src="images/site/1776320990499_1779100776_XuuvQc.webp" alt="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd" loading="lazy" width="1152" height="768" data-zoom /><img src="images/site/1776320990581_1779100776_V5p4GF.webp" alt="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd" loading="lazy" width="1152" height="768" data-zoom /></div>
 </article>
 <span class="np-folio">4</span></div></div>
-<div class="page np-pg" data-section="Awards &amp; Recognition"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Awards &amp; Recognition</b><span>Page 5</span></header>
+<div class="page np-pg" data-section="Awards &amp; Recognition"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Awards &amp; Recognition</b><span>Page 5</span></header>
 <article class="np-story np-gallery">
 <figure class="np-main"><img src="images/site/1774876363151_1779072224_UVbb1K.webp" alt="UDSFSA Annual Awards 2026" style="object-position:center 30%" loading="lazy" width="1272" height="848" data-zoom /></figure>
 <span class="kicker">Association</span>
@@ -217,7 +212,7 @@
 <div class="np-thumbs" style="--cols:3"><img src="images/site/1774876363370_1779103175_Qe2hoN.webp" alt="UDSFSA Annual Awards 2026" loading="lazy" width="1600" height="900" data-zoom /><img src="images/site/1774876364007_1779103175_hF3Bn7.webp" alt="UDSFSA Annual Awards 2026" loading="lazy" width="1600" height="879" data-zoom /><img src="images/site/1774876363188_1779103175_ns1wK0.webp" alt="UDSFSA Annual Awards 2026" loading="lazy" width="1600" height="1066" data-zoom /><img src="images/site/1774876363313_1779103175_O792O0.webp" alt="UDSFSA Annual Awards 2026" loading="lazy" width="1600" height="907" data-zoom /><img src="images/site/1774876363825_1779103175_zWshmw.webp" alt="UDSFSA Annual Awards 2026" loading="lazy" width="1600" height="911" data-zoom /><img src="images/site/1774876363208_1779103175_EG8nDh.webp" alt="UDSFSA Annual Awards 2026" loading="lazy" width="1600" height="774" data-zoom /></div>
 </article>
 <span class="np-folio">5</span></div></div>
-<div class="page np-pg" data-section="Awards &amp; Recognition"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Awards &amp; Recognition</b><span>Page 6</span></header>
+<div class="page np-pg" data-section="Awards &amp; Recognition"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Awards &amp; Recognition</b><span>Page 6</span></header>
 <article class="np-story np-wide">
 <figure class="np-main"><img src="images/site/1773134334436_1779071940_jkYEhw.webp" alt="7th International Robotics Competition 2026 by Robotica" loading="lazy" width="939" height="627" data-zoom /></figure>
 <span class="kicker">Innovation</span>
@@ -226,7 +221,7 @@
 <div class="np-thumbs" style="--cols:3"><img src="images/site/1773134333420_1779072013_m3ZS7U.webp" alt="7th International Robotics Competition 2026 by Robotica" loading="lazy" width="941" height="627" data-zoom /><img src="images/site/1773134333300_1779072022_HsuhOF.webp" alt="7th International Robotics Competition 2026 by Robotica" loading="lazy" width="938" height="627" data-zoom /><img src="images/site/1773134333418_1779072031_cp9a5d.webp" alt="7th International Robotics Competition 2026 by Robotica" loading="lazy" width="944" height="627" data-zoom /></div>
 </article>
 <span class="np-folio">6</span></div></div>
-<div class="page np-pg" data-section="Campus Life"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Campus Life</b><span>Page 7</span></header>
+<div class="page np-pg" data-section="Campus Life"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Campus Life</b><span>Page 7</span></header>
 <article class="np-story np-gallery">
 <figure class="np-main"><img src="images/site/dsc00591jpg_1784651302_ZfB2Zk.webp" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School" loading="lazy" width="1600" height="1067" data-zoom /></figure>
 <span class="kicker">Ceremony</span>
@@ -235,7 +230,7 @@
 <div class="np-thumbs" style="--cols:3"><img src="images/site/dsc00657jpg_1784651375_5ytO4M.webp" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School" loading="lazy" width="1600" height="1067" data-zoom /><img src="images/site/dsc01281jpg_1784651395_bcr7AT.webp" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School" loading="lazy" width="1600" height="1067" data-zoom /><img src="images/site/dsc01423jpg_1784651445_15Vw5X.webp" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School" loading="lazy" width="1600" height="1067" data-zoom /><img src="images/site/dsc00800jpg-1_1784651724_FGRBNC.webp" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School" loading="lazy" width="1600" height="1067" data-zoom /><img src="images/site/whatsapp-image-2026-07-04-at-75906-pm_1784651739_3FcURP.webp" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School" loading="lazy" width="1280" height="960" data-zoom /><img src="images/site/whatsapp-image-2026-07-07-at-124257-pm_1784651739_6juNYT.webp" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School" loading="lazy" width="1600" height="1200" data-zoom /></div>
 </article>
 <span class="np-folio">7</span></div></div>
-<div class="page np-pg np-roomy" data-section="Campus Life"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Campus Life</b><span>Page 8</span></header>
+<div class="page np-pg np-roomy" data-section="Campus Life"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Campus Life</b><span>Page 8</span></header>
 <article class="np-story np-half">
 <figure class="np-main"><img src="images/site/whatsapp-image-2026-05-18-at-33222-pm_1779103530_ru7XSH.webp" alt="Honouring Mr. T.M.Anbarasan, Minister for MS&amp;ME Government of Tamil Nadu on the inauguration of Holy Sai Basketball Turf" style="object-position:center 40%" loading="lazy" width="1600" height="1067" data-zoom /></figure>
 <span class="kicker">Campus</span>
@@ -247,7 +242,7 @@
 <h4>Grand Annual Event 2025, honouring Mr. Anbil Mahesh Poyyamozhi, School Education Minister of Tamil Nadu</h4>
 </article>
 <span class="np-folio">8</span></div></div>
-<div class="page np-pg np-roomy" data-section="Campus Life"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Campus Life</b><span>Page 9</span></header>
+<div class="page np-pg np-roomy" data-section="Campus Life"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Campus Life</b><span>Page 9</span></header>
 <article class="np-story np-half">
 <figure class="np-main"><img src="images/site/49205846-2158902967759649-7720744502482173952-o_1779071132_q.webp" alt="Sports Meet 2019" style="object-position:center 62%" loading="lazy" width="1600" height="1067" data-zoom /></figure>
 <span class="kicker">Sports</span>
@@ -259,7 +254,7 @@
 <h4>Felicitating Dr. Raja Hussain, the Registrar of Crescent University @ Chennai campus</h4>
 </article>
 <span class="np-folio">9</span></div></div>
-<div class="page np-pg" data-section="Milestones &amp; Partnerships"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Milestones &amp; Partnerships</b><span>Page 10</span></header>
+<div class="page np-pg" data-section="Milestones &amp; Partnerships"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Milestones &amp; Partnerships</b><span>Page 10</span></header>
 <article class="np-story np-cambridge">
 <figure class="np-main"><img src="images/site/cambridge-community-meet_1779071444_5pGu4C.webp" alt="Representing Tamil Nadu state at Cambridge Community Meet in Bangalore" style="object-position:center 16%" loading="lazy" width="768" height="1280" data-zoom /></figure>
 <span class="kicker">Cambridge</span>
@@ -268,7 +263,7 @@
 <div class="np-thumbs" style="--cols:2"><img src="images/site/1-1_1779071023_EybhnT.webp" alt="Representing Tamil Nadu state at Cambridge Community Meet in Bangalore" loading="lazy" width="700" height="747" data-zoom /><img src="images/site/40410021-484863298649850-4251802625567096832-n_1779071051_6g.webp" alt="Representing Tamil Nadu state at Cambridge Community Meet in Bangalore" loading="lazy" width="960" height="578" data-zoom /></div>
 </article>
 <span class="np-folio">10</span></div></div>
-<div class="page np-pg" data-section="Milestones &amp; Partnerships"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Milestones &amp; Partnerships</b><span>Page 11</span></header>
+<div class="page np-pg" data-section="Milestones &amp; Partnerships"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Milestones &amp; Partnerships</b><span>Page 11</span></header>
 <article class="np-story np-half">
 <figure class="np-main"><img src="images/site/signing-of-mou-with-sai-university-in-the-presence-of-mr-ram.webp" alt="Signing of MoU with Sai University in the presence of Mr. Ramani, Chancellor &amp; Dr. Vivek Shivhare, Founding Director-Admissions" style="object-position:center 55%" loading="lazy" width="1280" height="960" data-zoom /></figure>
 <span class="kicker">Partnership</span>
@@ -280,7 +275,7 @@
 <h4>Handing over first copy of Holy Sai Group of Institutions Prospectus 2024-25 to the Hon’ble Educational Minister</h4>
 </article>
 <span class="np-folio">11</span></div></div>
-<div class="page np-pg np-back" data-section="Milestones &amp; Partnerships"><div class="np-sheet"><header class="np-head"><span>The Holy Sai Journal</span><b>Milestones &amp; Partnerships</b><span>Page 12</span></header>
+<div class="page np-pg np-back" data-section="Milestones &amp; Partnerships"><div class="np-sheet"><header class="np-head"><span>Believe &middot; Build &middot; Become</span><b>Milestones &amp; Partnerships</b><span>Page 12</span></header>
 <article class="np-story np-wide">
 <figure class="np-main"><img src="images/site/in-discussion-with-education-minister-mranbil-mahesh-and-cam.webp" alt="In discussion with Education Minister, Mr.Anbil Mahesh and Cambridge International Education CEO, Mr. Peter Philips and other leadership teams" loading="lazy" width="1600" height="910" data-zoom /></figure>
 <span class="kicker">Leadership</span>
@@ -577,6 +572,6 @@
   </footer>
 
   <script src="vendor/page-flip.browser.js"></script>
-  <script src="script.js?v=35"></script>
+  <script src="script.js?v=37"></script>
 </body>
 </html>
