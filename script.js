@@ -92,24 +92,10 @@ if (words) {
 }
 const wordSpans = words ? [...words.querySelectorAll('span')] : [];
 
-// Stacked cards: shrink + dim the cards underneath as the next one slides over
-const cards = [...document.querySelectorAll('.stack-card')];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function onScroll() {
   const vh = innerHeight;
-  if (!reduce) {
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      const cr = card.getBoundingClientRect();
-      const nr = next.getBoundingClientRect();
-      // progress 0 → 1 as the next card travels up to cover this one
-      const p = Math.min(Math.max(1 - (nr.top - cr.top) / cr.height, 0), 1);
-      card.style.transform = `scale(${1 - p * 0.08})`;
-      card.style.filter = `brightness(${1 - p * 0.6})`;
-    });
-  }
   if (wordSpans.length) {
     const r = words.getBoundingClientRect();
     const p = Math.min(Math.max((vh * 0.9 - r.top) / (r.height + vh * 0.4), 0), 1);
@@ -120,6 +106,120 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
 onScroll();
+
+// Roles: a gallery hall you walk through. The section is taller than the screen and its inner
+// .hg-pin is sticky, so scrolling through it turns the ring of frames one frame per "step".
+// Scroll, drag sideways, use the arrows or the arrow keys to walk; click the lit frame to look closer.
+(() => {
+  const sec = document.querySelector('.journey.hg');
+  if (!sec) return;
+  const view = sec.querySelector('.hg-view');
+  const ring = sec.querySelector('.hg-ring');
+  const frames = [...sec.querySelectorAll('.hg-f')];
+  const items = JSON.parse(sec.dataset.items);          // [number, category, title, organisation, place]
+  const now = sec.querySelector('.hg-now');
+  const arrows = [...sec.querySelectorAll('.hg-arrows button')];
+  const N = frames.length, STEP = 24;                    // STEP must match --step in style.css
+  let act = -1, closer = false, drag = null, moved = 0, liveT = 0;
+
+  const span = () => sec.offsetHeight - innerHeight;     // scroll distance the section is pinned for
+  const posOf = () => {                                  // 0 … N-1: which frame we are standing in front of
+    const sp = span();
+    return Math.max(0, Math.min(1, sp > 0 ? -sec.getBoundingClientRect().top / sp : 0)) * (N - 1);
+  };
+  const radius = () => innerWidth <= 860 ? 600 : Math.max(600, Math.min(1100, innerWidth * .6));  // mirrors --R
+
+  const setCloser = on => { closer = on; sec.classList.toggle('closer', on); upd(); };
+
+  function upd() {
+    const pos = posOf(), R = radius(), P = R * 1.1;
+    const z = P - R * .3 + (closer ? R * .4 : 0);
+    ring.style.transform = `translateZ(${z.toFixed(1)}px) rotateY(${(pos * STEP).toFixed(3)}deg)`;
+    const k = Math.round(pos);
+    if (k !== act) {
+      act = k;
+      const v = items[k];
+      frames.forEach((f, i) => { f.classList.toggle('on', i === k); f.tabIndex = i === k ? 0 : -1; });
+      now.querySelector('.hg-k b').textContent = v[0];
+      now.querySelector('h3').textContent = v[2];
+      now.querySelector('p').textContent = v[3];
+      const tags = now.querySelector('.hg-tags');
+      tags.innerHTML = '';
+      [v[1], v[4]].filter(Boolean).forEach(t => {
+        const e = document.createElement('span');
+        e.textContent = t;
+        tags.appendChild(e);
+      });
+      now.classList.remove('swap'); now.offsetWidth; now.classList.add('swap');   // restart the text animation
+      arrows[0].disabled = k === 0;
+      arrows[1].disabled = k === N - 1;
+    }
+    if (closer && Math.abs(pos - act) > .35) setCloser(false);   // walking on steps back from the picture
+  }
+
+  const goTo = k => {
+    k = Math.max(0, Math.min(N - 1, k));
+    const top = sec.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + span() * k / (N - 1), behavior: reduce ? 'auto' : 'smooth' });
+  };
+
+  addEventListener('scroll', () => {
+    sec.classList.add('live');                           // no CSS easing while the page itself is moving
+    clearTimeout(liveT);
+    liveT = setTimeout(() => sec.classList.remove('live'), 140);
+    upd();
+  }, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+
+  // which frame (if any) is under the pointer; the nearest one wins where frames overlap
+  const pick = e => {
+    let best = null, bd = 9;
+    frames.forEach((f, i) => {
+      const d = Math.abs(i - posOf());
+      if (d > 2.4) return;
+      const r = f.querySelector('.hg-pic').getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom && d < bd) { bd = d; best = i; }
+    });
+    return best;
+  };
+
+  view.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: scrollY }; moved = 0; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) {
+      sec.classList.add('drag');
+      const per = span() / (N - 1) / (radius() * .37);   // page pixels scrolled per pixel dragged
+      scrollTo({ top: drag.y - dx * per, behavior: 'instant' });
+    }
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    drag = null;
+    sec.classList.remove('drag');
+    if (moved > 6) goTo(Math.round(posOf()));            // settle on the nearest frame
+  };
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
+  view.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && !drag) sec.classList.toggle('pt', pick(e) !== null);
+  });
+  view.addEventListener('click', e => {
+    if (moved > 6) { moved = 0; return; }                // that was a drag, not a click
+    const k = pick(e);
+    if (k === null) { if (closer) setCloser(false); return; }
+    if (k !== act) goTo(k); else setCloser(!closer);
+  });
+  arrows.forEach(b => b.addEventListener('click', () => { setCloser(false); goTo(act + (+b.dataset.d)); }));
+  frames.forEach(f => f.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(act + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(act - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCloser(!closer); }
+    else if (e.key === 'Escape') setCloser(false);
+  }));
+})();
 
 // Media wall: every print opens in the lightbox. Real prints are focusable buttons;
 // each row is then duplicated (hidden from screen readers and Tab) for a seamless loop.
@@ -186,40 +286,32 @@ if (lb) {
   }, { passive: true });
 }
 
-// Holy Sai Journal: a 12-page newspaper that opens like a book (page-flip library, same as the honours book).
+// "Believe · Build · Become" journal: a 12-page newspaper that opens like a book (page-flip library, same as the honours book).
 // Click the right page / swipe left / → to turn forward, the left page / swipe right / ← to go back.
 // Photos open in the lightbox instead of turning the page. On phones it shows one page at a time.
 const npStage = document.getElementById('paper');
-const npBook = document.getElementById('np-book');
 document.querySelectorAll('.paper-date').forEach(el => {
   el.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 });
-if (npStage && npBook && window.St) {
+if (npStage && document.getElementById('np-book') && window.St) {
   const wrap = npStage.parentElement;
   const DESIGN_W = 460, DESIGN_H = 644;
-  const avail = wrap.clientWidth - 8;
-  const portrait = avail < 2 * 300;                       // too narrow for a readable two-page spread
-  const pw = Math.round(Math.min(DESIGN_W, portrait ? avail : avail / 2));
-  const ph = Math.round(pw * DESIGN_H / DESIGN_W);
-  npStage.style.setProperty('--pw', pw + 'px');
-  npStage.style.setProperty('--ph', ph + 'px');
-  npStage.style.setProperty('--s', (pw / DESIGN_W).toFixed(4));
-  npStage.classList.toggle('is-portrait', portrait);
-
-  const flip = new St.PageFlip(npBook, {
-    width: pw, height: ph, size: 'fixed',
-    showCover: true, usePortrait: portrait,
-    flippingTime: 1000, maxShadowOpacity: 0.5, drawShadow: true,
-    useMouseEvents: false, mobileScrollSupport: false,
-  });
-  flip.loadFromHTML(npBook.querySelectorAll('.np-pg'));
-
-  const count = flip.getPageCount();
+  const pagesHTML = document.getElementById('np-book').innerHTML;   // untouched pages, to rebuild the book from
   const where = wrap.querySelector('.np-where');
   const closeBtn = wrap.querySelector('.np-close');
   const prevBtn = wrap.querySelector('.np-prev'), nextBtn = wrap.querySelector('.np-next');
   const tabs = [...wrap.querySelectorAll('.np-tabs [data-goto]')];
   const sections = tabs.map(b => +b.dataset.goto);
+
+  // The book is sized once when it is built, so it is rebuilt whenever the space for it changes
+  // (rotating a phone, resizing the window): one page on narrow screens, a two-page spread otherwise.
+  let flip = null, count = 0, portrait = false, pw = 0;
+
+  const measure = () => {
+    const avail = wrap.clientWidth - 8;
+    const port = avail < 2 * 300;                         // too narrow for a readable two-page spread
+    return { port, pw: Math.round(Math.min(DESIGN_W, port ? avail : avail / 2)) };
+  };
 
   const label = i => {
     if (i === 0) return 'Front page';
@@ -239,12 +331,8 @@ if (npStage && npBook && window.St) {
     sections.forEach((s, k) => { if (i >= s - (portrait ? 0 : 1)) sec = k; });
     tabs.forEach((b, k) => b.setAttribute('aria-current', k === sec));
   };
-  flip.on('flip', e => sync(e.data));
-  flip.on('changeState', e => {
-    if (e.data === 'flipping' && flip.getCurrentPageIndex() === 0) npStage.classList.remove('is-closed');
-  });
 
-  const ready = () => flip.getState() === 'read';
+  const ready = () => flip && flip.getState() === 'read';
   const next = () => { if (ready() && flip.getCurrentPageIndex() < count - 1) { npStage.classList.remove('is-closed'); flip.flipNext('bottom'); } };
   const prev = () => { if (ready() && flip.getCurrentPageIndex() > 0) { npStage.classList.remove('is-back'); flip.flipPrev('bottom'); } };
   const goTo = i => {
@@ -253,24 +341,60 @@ if (npStage && npBook && window.St) {
     flip.flip(i, 'top');
   };
 
+  function build() {
+    const m = measure();
+    if (m.pw <= 0) return;                               // no room yet (e.g. the page is hidden); try again on resize
+    if (flip && m.pw === pw && m.port === portrait) return;
+    const at = flip ? flip.getCurrentPageIndex() : 0;
+    if (flip) flip.destroy();                            // also removes the old #np-book element
+    npStage.querySelectorAll('.np-book').forEach(el => el.remove());
+    const book = document.createElement('div');
+    book.className = 'np-book'; book.id = 'np-book';
+    book.innerHTML = pagesHTML;
+    npStage.prepend(book);
+
+    portrait = m.port; pw = m.pw;
+    const ph = Math.round(pw * DESIGN_H / DESIGN_W);
+    npStage.style.setProperty('--pw', pw + 'px');
+    npStage.style.setProperty('--ph', ph + 'px');
+    npStage.style.setProperty('--s', (pw / DESIGN_W).toFixed(4));
+    npStage.classList.toggle('is-portrait', portrait);
+
+    flip = new St.PageFlip(book, {
+      width: pw, height: ph, size: 'fixed', startPage: at,
+      showCover: true, usePortrait: portrait,
+      flippingTime: 1000, maxShadowOpacity: 0.5, drawShadow: true,
+      useMouseEvents: false, mobileScrollSupport: false,
+    });
+    flip.loadFromHTML(book.querySelectorAll('.np-pg'));
+    count = flip.getPageCount();
+    const f = flip;
+    f.on('flip', e => sync(e.data));
+    f.on('changeState', e => {
+      if (e.data === 'flipping' && f.getCurrentPageIndex() === 0) npStage.classList.remove('is-closed');
+    });
+
+    book.querySelectorAll('.np-contents [data-goto]').forEach(b =>
+      b.addEventListener('click', e => { e.stopPropagation(); goTo(+b.dataset.goto); }));
+
+    // photos open the lightbox (each story pages through its own photos) and don't turn the page
+    book.querySelectorAll('.np-story').forEach(story => {
+      const imgs = [...story.querySelectorAll('img[data-zoom]')];
+      imgs.forEach((img, i) => {
+        img.tabIndex = 0; img.setAttribute('role', 'button');
+        img.addEventListener('click', e => { e.stopPropagation(); openLightbox(imgs, i); });
+        img.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openLightbox(imgs, i); }
+        });
+      });
+    });
+    sync(flip.getCurrentPageIndex());
+  }
+
   prevBtn.addEventListener('click', prev);
   nextBtn.addEventListener('click', next);
   closeBtn.addEventListener('click', () => goTo(0));
   tabs.forEach(b => b.addEventListener('click', () => goTo(+b.dataset.goto)));
-  npBook.querySelectorAll('.np-contents [data-goto]').forEach(b =>
-    b.addEventListener('click', e => { e.stopPropagation(); goTo(+b.dataset.goto); }));
-
-  // photos open the lightbox (each story pages through its own photos) and don't turn the page
-  npBook.querySelectorAll('.np-story').forEach(story => {
-    const imgs = [...story.querySelectorAll('img[data-zoom]')];
-    imgs.forEach((img, i) => {
-      img.tabIndex = 0; img.setAttribute('role', 'button');
-      img.addEventListener('click', e => { e.stopPropagation(); openLightbox(imgs, i); });
-      img.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openLightbox(imgs, i); }
-      });
-    });
-  });
 
   // swipe on touch screens; click the left/right page to turn back/forward
   let sx = 0, sy = 0, swipedAt = 0;
@@ -282,7 +406,7 @@ if (npStage && npBook && window.St) {
     (dx < 0 ? next : prev)();
   }, { passive: true });
   npStage.addEventListener('click', e => {
-    if (Date.now() - swipedAt < 500) return;
+    if (!flip || Date.now() - swipedAt < 500) return;
     const i = flip.getCurrentPageIndex();
     if (i === 0) return next();
     if (i === count - 1) return prev();
@@ -294,7 +418,10 @@ if (npStage && npBook && window.St) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
     else if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
   });
-  sync(0);
+
+  build();
+  let npResizeT = 0;
+  addEventListener('resize', () => { clearTimeout(npResizeT); npResizeT = setTimeout(build, 200); });
 }
 
 // Card deck (honours): a fanned pile. Drag/swipe the top card aside (or ← → / arrows / dots) and it flies off
